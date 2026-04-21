@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Dashboard · Accademia del Lavoro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface2: #f2f1ee;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.14);
+  --text: #1a1917;
+  --text2: #6b6a67;
+  --text3: #a09f9b;
+  --blue: #1a56db;
+  --blue-bg: #eff4ff;
+  --blue-text: #1e40af;
+  --green: #0d7948;
+  --green-bg: #ecfdf5;
+  --green-text: #065f46;
+  --amber: #92400e;
+  --amber-bg: #fffbeb;
+  --amber-text: #78350f;
+  --purple: #4338ca;
+  --purple-bg: #eef2ff;
+  --purple-text: #3730a3;
+  --red: #be123c;
+  --red-bg: #fff1f2;
+  --red-text: #9f1239;
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; min-height: 100vh; }
+a { color: inherit; text-decoration: none; }
+
+/* LOGIN */
+#login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--bg);
+}
+.login-box {
+  width: 100%;
+  max-width: 380px;
+}
+.login-logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.login-logo-icon {
+  width: 52px; height: 52px;
+  background: var(--blue-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+  color: var(--blue);
+}
+.login-logo h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; }
+.login-logo p { font-size: 13px; color: var(--text2); margin-top: 4px; }
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+}
+.field { margin-bottom: 1rem; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--text2); margin-bottom: 5px; letter-spacing: 0.3px; text-transform: uppercase; }
+.field input {
+  width: 100%; padding: 10px 12px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  font-family: inherit; font-size: 14px;
+  background: var(--bg); color: var(--text);
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,.12); }
+.err-msg { font-size: 12px; color: var(--red); min-height: 18px; margin: 8px 0; }
+.btn-login {
+  width: 100%; padding: 11px;
+  background: var(--blue); color: #fff;
+  border: none; border-radius: var(--radius);
+  font-family: inherit; font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: background .15s, transform .1s;
+  margin-top: 4px;
+}
+.btn-login:hover { background: #1e40af; }
+.btn-login:active { transform: scale(.98); }
+.login-footer { text-align: center; font-size: 11px; color: var(--text3); margin-top: 1.25rem; }
+
+/* DASHBOARD */
+#dashboard { display: none; min-height: 100vh; }
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; }
+.topbar-logo { font-size: 15px; font-weight: 600; letter-spacing: -0.2px; }
+.topbar-period { font-size: 12px; color: var(--text3); background: var(--surface2); padding: 3px 8px; border-radius: 20px; }
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.user-pill { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text2); }
+.user-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--blue-bg); color: var(--blue-text); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+.btn-logout { padding: 5px 12px; border: 1px solid var(--border2); border-radius: var(--radius); background: transparent; font-family: inherit; font-size: 12px; color: var(--text2); cursor: pointer; transition: background .12s; }
+.btn-logout:hover { background: var(--surface2); }
+
+.nav-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  display: flex; gap: 0; overflow-x: auto;
+}
+.nav-tab {
+  padding: 12px 18px;
+  font-size: 13px; font-weight: 400;
+  color: var(--text2);
+  border: none; background: transparent;
+  cursor: pointer; border-bottom: 2px solid transparent;
+  font-family: inherit; white-space: nowrap;
+  transition: color .12s, border-color .12s;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 500; }
+
+.content { padding: 1.75rem 2rem; max-width: 1280px; margin: 0 auto; }
+.page { display: none; }
+.page.active { display: block; }
+
+/* KPI GRID */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 1.75rem; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
+.kpi-label { font-size: 11px; font-weight: 500; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.kpi-val { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; line-height: 1; }
+.kpi-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.25rem; }
+.card-title { font-size: 12px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* TABLES */
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text3); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--bg); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; }
+.badge-green { background: var(--green-bg); color: var(--green-text); }
+.badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+.badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+.badge-gray { background: var(--surface2); color: var(--text2); }
+.badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+
+/* CHARTS */
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.bar-label { width: 140px; font-size: 11px; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex-shrink: 0; }
+.bar-track { flex: 1; background: var(--surface2); border-radius: 4px; height: 16px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+.bar-val { width: 60px; text-align: right; font-size: 11px; font-weight: 500; font-family: 'DM Mono', monospace; color: var(--text2); }
+
+/* FUNNEL */
+.funnel-row { margin-bottom: 10px; }
+.funnel-header { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.funnel-label { color: var(--text2); }
+.funnel-val { font-weight: 500; font-family: 'DM Mono', monospace; }
+.funnel-cr { color: var(--text3); font-size: 11px; font-weight: 400; margin-left: 6px; }
+.funnel-track { background: var(--surface2); border-radius: 4px; height: 8px; overflow: hidden; }
+.funnel-fill { height: 100%; border-radius: 4px; }
+.funnel-footer { font-size: 11px; color: var(--text3); padding-top: 10px; border-top: 1px solid var(--border); margin-top: 10px; }
+
+/* ROAS HERO */
+.roas-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+@media (max-width: 640px) { .roas-grid { grid-template-columns: 1fr; } }
+.roas-card { background: var(--surface2); border-radius: var(--radius-lg); padding: 1.25rem; text-align: center; }
+.roas-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.roas-big { font-size: 40px; font-weight: 600; letter-spacing: -1px; line-height: 1; }
+.roas-note { font-size: 11px; color: var(--text3); margin-top: 6px; }
+
+/* ISCRITTI CARDS */
+.iscritti-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 640px) { .iscritti-grid { grid-template-columns: 1fr; } }
+.iscritto-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; display: flex; align-items: flex-start; gap: 10px; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+.iscritto-name { font-weight: 500; font-size: 13px; margin-bottom: 2px; }
+.iscritto-meta { font-size: 11px; color: var(--text2); line-height: 1.6; }
+.iscritto-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11px; }
+.iscritto-date { color: var(--text3); }
+.iscritto-rev { font-weight: 600; color: var(--purple); font-family: 'DM Mono', monospace; }
+.iscritto-badges { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+
+/* PAGER */
+.pager { display: flex; gap: 8px; align-items: center; margin-top: 1rem; font-size: 12px; color: var(--text2); }
+.btn-page { padding: 5px 12px; border: 1px solid var(--border2); border-radius: var(--radius); background: var(--surface); font-family: inherit; font-size: 12px; cursor: pointer; transition: background .12s; }
+.btn-page:hover:not(:disabled) { background: var(--surface2); }
+.btn-page:disabled { opacity: .4; cursor: default; }
+
+.readonly-note { font-size: 11px; color: var(--text3); background: var(--surface2); border-radius: var(--radius); padding: 6px 10px; display: inline-flex; align-items: center; gap: 5px; margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>Marketing Dashboard</h1>
+      <p>Accademia del Lavoro &middot; Aprile 2026</p>
+    </div>
+    <div class="login-card">
+      <div class="field">
+        <label>Username</label>
+        <input type="text" id="inp-user" placeholder="es. admin" autocomplete="username" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="inp-pass" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="err-msg" id="login-err"></div>
+      <button class="btn-login" onclick="doLogin()">Accedi</button>
+    </div>
+    <div class="login-footer">Accesso riservato &middot; visualizzazione sola lettura</div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">ADL Dashboard</div>
+      <div class="topbar-period">Apr 2026</div>
+    </div>
+    <div class="topbar-right">
+      <div class="user-pill">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <span id="user-name">Admin</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Esci</button>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('overview')">Panoramica</button>
+    <button class="nav-tab" onclick="switchTab('iscritti')">Iscritti &amp; ROAS</button>
+    <button class="nav-tab" onclick="switchTab('leads')">Lead</button>
+    <button class="nav-tab" onclick="switchTab('campagne')">Campagne</button>
+  </div>
+
+  <div class="content">
+    <div id="page-overview" class="page active"></div>
+    <div id="page-iscritti" class="page"></div>
+    <div id="page-leads" class="page"></div>
+    <div id="page-campagne" class="page"></div>
+  </div>
+</div>
+
+<script>
+const USERS = [
+  {username:'admin',    password:'Adl2026!',  nome:'Admin'},
+  {username:'cliente1', password:'Demo1234',  nome:'Cliente 1'},
+  {username:'cliente2', password:'Demo5678',  nome:'Cliente 2'},
+  {username:'cliente3', password:'Demo9012',  nome:'Cliente 3'},
+  {username:'cliente4', password:'Demo3456',  nome:'Cliente 4'},
+  {username:'cliente5', password:'Demo7890',  nome:'Cliente 5'},
+  {username:'cliente6', password:'Demo2345',  nome:'Cliente 6'},
+  {username:'cliente7', password:'Demo6789',  nome:'Cliente 7'},
+  {username:'cliente8', password:'Demo0123',  nome:'Cliente 8'},
+  {username:'cliente9', password:'Demo4567',  nome:'Cliente 9'},
+];
+
+const VALORE = 4490;
+
+const CAMPAGNE = [
+  {nome:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", spending:861.44, impression:475276, click:2388, risultati:468, stato:"attiva"},
+  {nome:"Agente di Rampa - FEB2026 - con domanda",            spending:689.34, impression:366769, click:1485, risultati:214, stato:"attiva"},
+  {nome:"CAF E PATRONATO - MAG2023 CON LOGO",                 spending:1423.48,impression:443439, click:1794, risultati:163, stato:"attiva"},
+  {nome:"F&B Manager ADL - FEB2026 - NO DOMANDA",             spending:616.56, impression:197052, click:1370, risultati:96,  stato:"attiva"},
+  {nome:"F&B Manager ADL - English - Gen2026",                spending:248.28, impression:108769, click:563,  risultati:85,  stato:"attiva"},
+  {nome:"GUARDIA GIURATA - LUG2025",                          spending:686.21, impression:351826, click:1232, risultati:89,  stato:"attiva"},
+  {nome:"Ship Planner - GEN2026",                             spending:412.26, impression:256586, click:980,  risultati:151, stato:"attiva"},
+  {nome:"Amministrazione del Personale - GEN2026",            spending:411.55, impression:193423, click:926,  risultati:57,  stato:"attiva"},
+  {nome:"Osservatore sportivo - ADL - Gen2026",               spending:390.60, impression:195518, click:628,  risultati:61,  stato:"attiva"},
+  {nome:"Addetto scalo ONLINE - OTT2024",                     spending:1330.10,impression:617744, click:2928, risultati:346, stato:"conclusa"},
+];
+
+const LEADS = [
+  {nome:"lucio",       cognome:"pellecchia",    tel:"+393458200469", email:"luciopellecchia2013@gmail.com",    camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:true,  data:"2026-04-20"},
+  {nome:"Antony",      cognome:"De Stefano",    tel:"+393511532814", email:"tonytep92@gmail.com",             camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:true,  data:"2026-04-20"},
+  {nome:"Salvatore",   cognome:"Ieraci",        tel:"+393894205755", email:"salvatoreieraci013@gmail.com",    camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:true,  data:"2026-04-20"},
+  {nome:"marco",       cognome:"ganci",         tel:"+393496875646", email:"marcolino.00@outlook.it",         camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:true,  data:"2026-04-20"},
+  {nome:"Naomi",       cognome:"Santucci",      tel:"+393349462093", email:"santuccinaomi90@gmail.com",       camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-20"},
+  {nome:"Francesco",   cognome:"Malappione",    tel:"+393770942162", email:"fmalappione3@gmail.com",          camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-20"},
+  {nome:"Piera Anna",  cognome:"Comi",          tel:"+393404769934", email:"andreadesmo94@hotmail.com",       camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-20"},
+  {nome:"Emon",        cognome:"Miah",          tel:"+393273475589", email:"miahemon589@gmail.com",           camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-20"},
+  {nome:"Samuele",     cognome:"Esposito",      tel:"+393334439261", email:"samuesposito2005@gmail.com",      camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-20"},
+  {nome:"Vannia",      cognome:"Suarez",        tel:"+393347500729", email:"vanniasuarez@hotmail.com",        camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-20"},
+  {nome:"Roró",        cognome:"Costantino",    tel:"+393887550927", email:"robertacostantino2003@gmail.com", camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-20"},
+  {nome:"Antonino",    cognome:"Andaloro",      tel:"+393452388100", email:"tonyanda925@hotmail.com",         camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Stefano",     cognome:"Marrone",       tel:"+393333387440", email:"stefano_marrone_thebest@hotmail.it", camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Filippo",     cognome:"Guercio",       tel:"+393334619147", email:"filippo.guerciofg@gmail.com",    camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Natale",      cognome:"Magliarella",   tel:"+393291805895", email:"magliarellanatale2022@gmail.com", camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Mariami",     cognome:"Imerlishvili",  tel:"+393511907876", email:"imerlishvilimariami149@gmail.com",camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-19"},
+  {nome:"Alexandra",   cognome:"Vargas",        tel:"+393930834962", email:"yoselinvasquezvargas2@gmail.com", camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-19"},
+  {nome:"Giulia",      cognome:"Rivola",        tel:"+393338201383", email:"giuliarivola1@gmail.com",         camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Alessio",     cognome:"Romeo",         tel:"+393508197500", email:"alessiorannu99@gmail.com",        camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-19"},
+  {nome:"Aurora",      cognome:"Creanza",       tel:"+393924500602", email:"auroracreanza11f@gmail.com",      camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-19"},
+  {nome:"Matteo",      cognome:"Blasetti Fantauzzi", tel:"+393279907646", email:"matteo.blasetti@gmail.com",  camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-16"},
+  {nome:"Mario",       cognome:"Sette",         tel:"+393451666309", email:"marietto87@hotmail.com",          camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-15"},
+  {nome:"Erika",       cognome:"Fortuna",       tel:"+393791780098", email:"fortunaerikuccia@gmail.com",      camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"FB", isc:false, data:"2026-04-12"},
+  {nome:"Sofia",       cognome:"Palmas",        tel:"+393898523417", email:"Sofiapalmas02@gmail.com",         camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-12"},
+  {nome:"Federico",    cognome:"Cascio",        tel:"+393518245043", email:"casciofederico@outlook.it",       camp:"Addetto scalo ONLINE - APR2026 - DOMANDA BLOCCANTE", plat:"IG", isc:false, data:"2026-04-11"},
+];
+
+let currentUser = null, activeTab = 'overview', leadsPage = 1;
+const PER_PAGE = 20;
+
+function n(v,d=2){return(isNaN(v)||!isFinite(v))?'—':(+v).toFixed(d);}
+function nI(v){return isNaN(v)?'0':Math.round(v).toLocaleString('it-IT');}
+function euro(v){return'€'+Math.round(v).toLocaleString('it-IT');}
+function e2(v){return v===0||isNaN(v)?'—':'€'+n(v);}
+function sc(s){return(s||'').replace(/ - [A-Z]{2,}\d+.*/,'').substring(0,22);}
+function ini(a,b){return((a||'').charAt(0)+(b||'').charAt(0)).toUpperCase();}
+
+function stats(c){
+  const isc=LEADS.filter(l=>l.camp===c.nome&&l.isc).length;
+  const sp=+c.spending||0, imp=+c.impression||0, ck=+c.click||0, mL=+c.risultati||0;
+  const fat=isc*VALORE, roas=sp>0?fat/sp:0;
+  return{isc,sp,imp,ck,mL,fat,roas,
+    cpl:mL>0?sp/mL:0, cpc:ck>0?sp/ck:0,
+    ctr:imp>0?(ck/imp)*100:0, cr:ck>0?(mL/ck)*100:0};
+}
+
+function roasColor(r){return r>=2?'var(--green)':r>=1?'var(--amber)':'var(--red)';}
+
+function doLogin(){
+  const u=(document.getElementById('inp-user').value||'').trim().toLowerCase();
+  const p=(document.getElementById('inp-pass').value||'').trim();
+  const user=USERS.find(x=>x.username.toLowerCase()===u&&x.password===p);
+  if(user){
+    currentUser=user;
+    document.getElementById('login-screen').style.display='none';
+    document.getElementById('dashboard').style.display='block';
+    document.getElementById('user-name').textContent=user.nome;
+    document.getElementById('user-avatar').textContent=user.nome.charAt(0).toUpperCase();
+    renderAll();
+  } else {
+    document.getElementById('login-err').textContent='Credenziali non valide. Riprova.';
+  }
+}
+
+function doLogout(){
+  currentUser=null; activeTab='overview'; leadsPage=1;
+  document.getElementById('dashboard').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('inp-user').value='';
+  document.getElementById('inp-pass').value='';
+  document.getElementById('login-err').textContent='';
+}
+
+function switchTab(t){
+  activeTab=t; leadsPage=1;
+  document.querySelectorAll('.nav-tab').forEach((btn,i)=>{
+    btn.classList.toggle('active',['overview','iscritti','leads','campagne'][i]===t);
+  });
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+t).classList.add('active');
+  renderTab(t);
+}
+
+function renderAll(){['overview','iscritti','leads','campagne'].forEach(renderTab);}
+
+function renderTab(t){
+  if(t==='overview') renderOverview();
+  else if(t==='iscritti') renderIscritti();
+  else if(t==='leads') renderLeads();
+  else if(t==='campagne') renderCampagne();
+}
+
+function renderOverview(){
+  const ts=CAMPAGNE.reduce((s,c)=>s+(+c.spending||0),0);
+  const tML=CAMPAGNE.reduce((s,c)=>s+(+c.risultati||0),0);
+  const tImp=CAMPAGNE.reduce((s,c)=>s+(+c.impression||0),0);
+  const tCk=CAMPAGNE.reduce((s,c)=>s+(+c.click||0),0);
+  const tI=LEADS.filter(l=>l.isc).length;
+  const fat=tI*VALORE, roas=ts>0?fat/ts:0;
+
+  const kpis=[
+    {l:'Spending totale', v:'€'+Math.round(ts).toLocaleString('it-IT'), s:CAMPAGNE.length+' campagne', col:''},
+    {l:'Lead da Meta',    v:nI(tML),   s:'risultati campagne', col:'var(--blue)'},
+    {l:'Iscritti',        v:tI,        s:'del mese',           col:'var(--green)'},
+    {l:'Fatturato',       v:euro(fat), s:'+ IVA',              col:'var(--purple)'},
+    {l:'ROAS',            v:roas.toFixed(2)+'x', s:'fatturato / spending', col:roasColor(roas)},
+    {l:'Impression',      v:nI(tImp),  s:'totali',             col:''},
+    {l:'Click',           v:nI(tCk),   s:'totali',             col:''},
+    {l:'CPL medio',       v:'€'+n(tML>0?ts/tML:0), s:'costo per lead', col:'var(--amber)'},
+  ].map(k=>`<div class="kpi-card"><div class="kpi-label">${k.l}</div><div class="kpi-val" style="${k.col?'color:'+k.col:''}">${k.v}</div><div class="kpi-sub">${k.s}</div></div>`).join('');
+
+  const sortL=[...CAMPAGNE].sort((a,b)=>(+b.risultati||0)-(+a.risultati||0)).slice(0,8);
+  const mxL=Math.max(1,...sortL.map(c=>+c.risultati||0));
+  const chartL=sortL.map(c=>{const v=+c.risultati||0,w=Math.round(v/mxL*100);
+    return`<div class="bar-row"><div class="bar-label" title="${c.nome}">${sc(c.nome)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#1a56db;"></div></div>
+    <div class="bar-val">${v}</div></div>`;}).join('');
+
+  const sortS=[...CAMPAGNE].sort((a,b)=>(+b.spending||0)-(+a.spending||0)).slice(0,8);
+  const mxS=Math.max(1,...sortS.map(c=>+c.spending||0));
+  const chartS=sortS.map(c=>{const v=+c.spending||0,w=Math.round(v/mxS*100);
+    return`<div class="bar-row"><div class="bar-label" title="${c.nome}">${sc(c.nome)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#0d7948;"></div></div>
+    <div class="bar-val">€${n(v,0)}</div></div>`;}).join('');
+
+  const tblRows=CAMPAGNE.map(c=>{
+    const s=stats(c);
+    const rc=roasColor(s.roas);
+    const sb=c.stato==='attiva'?'badge-green':c.stato==='pausa'?'badge-amber':'badge-gray';
+    return`<tr>
+      <td style="font-weight:500;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${c.nome}">${c.nome}</td>
+      <td style="font-family:'DM Mono',monospace;">€${n(s.sp,0)}</td>
+      <td style="font-family:'DM Mono',monospace;">${nI(s.imp)}</td>
+      <td style="font-family:'DM Mono',monospace;">${nI(s.ck)}</td>
+      <td style="font-family:'DM Mono',monospace;">${s.mL}</td>
+      <td style="font-family:'DM Mono',monospace;">${e2(s.cpl)}</td>
+      <td style="font-family:'DM Mono',monospace;">${e2(s.cpc)}</td>
+      <td style="font-family:'DM Mono',monospace;">${n(s.ctr)}%</td>
+      <td style="font-family:'DM Mono',monospace;">${n(s.cr)}%</td>
+      <td style="font-weight:600;color:${rc};font-family:'DM Mono',monospace;">${s.roas>0?s.roas.toFixed(2)+'x':'—'}</td>
+      <td><span class="badge ${sb}">${c.stato}</span></td>
+    </tr>`;}).join('');
+
+  document.getElementById('page-overview').innerHTML=`
+    <div class="kpi-grid">${kpis}</div>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">Lead per campagna (Meta)</div>${chartL}</div>
+      <div class="card"><div class="card-title">Spending per campagna</div>${chartS}</div>
+    </div>
+    <div class="card"><div class="card-title">Riepilogo campagne</div>
+      <div class="tbl-wrap"><table><thead><tr>
+        <th>Campagna</th><th>Spending</th><th>Impression</th><th>Click</th>
+        <th>Lead Meta</th><th>CPL</th><th>CPC</th><th>CTR</th><th>CR</th><th>ROAS</th><th>Stato</th>
+      </tr></thead><tbody>${tblRows}</tbody></table></div>
+    </div>`;
+}
+
+function renderIscritti(){
+  const ts=CAMPAGNE.reduce((s,c)=>s+(+c.spending||0),0);
+  const tML=CAMPAGNE.reduce((s,c)=>s+(+c.risultati||0),0);
+  const tImp=CAMPAGNE.reduce((s,c)=>s+(+c.impression||0),0);
+  const tCk=CAMPAGNE.reduce((s,c)=>s+(+c.click||0),0);
+  const isc=LEADS.filter(l=>l.isc);
+  const nIsc=isc.length, fat=nIsc*VALORE, roas=ts>0?fat/ts:0;
+  const rc=roasColor(roas);
+
+  const funnel=[
+    {l:'Impression',   v:tImp,       c:'#1a56db'},
+    {l:'Click',        v:tCk,        c:'#4338ca'},
+    {l:'Lead (Meta)',  v:tML,        c:'#92400e'},
+    {l:'Lead CRM',     v:LEADS.length, c:'#0d7948'},
+    {l:'Iscritti',     v:nIsc,       c:'#be123c'},
+  ];
+  const mxF=funnel[0].v||1;
+  const funnelHtml=funnel.map((s,i)=>{
+    const w=Math.max(2,Math.round(s.v/mxF*100));
+    const prev=i>0?funnel[i-1].v:s.v;
+    const cr=i>0&&prev>0?`<span class="funnel-cr">→ ${(s.v/prev*100).toFixed(1)}%</span>`:'';
+    return`<div class="funnel-row">
+      <div class="funnel-header"><span class="funnel-label">${s.l}</span><span class="funnel-val">${nI(s.v)}${cr}</span></div>
+      <div class="funnel-track"><div class="funnel-fill" style="width:${w}%;background:${s.c};"></div></div>
+    </div>`;}).join('');
+
+  const byCamp={};
+  isc.forEach(l=>{byCamp[l.camp]=(byCamp[l.camp]||0)+1;});
+  const mxC=Math.max(1,...Object.values(byCamp));
+  const campChart=Object.entries(byCamp).sort((a,b)=>b[1]-a[1]).map(([camp,v])=>{
+    const w=Math.round(v/mxC*100);
+    return`<div class="bar-row"><div class="bar-label" title="${camp}">${sc(camp)}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w}%;background:#4338ca;"></div></div>
+    <div class="bar-val">${v}</div></div>`;}).join('') || '<p style="color:var(--text3);font-size:13px;">Nessun iscritto</p>';
+
+  const avBg=['#eff4ff','#ecfdf5','#fffbeb','#eef2ff'];
+  const avTx=['#1e40af','#065f46','#78350f','#3730a3'];
+  const cards=isc.map((l,i)=>{
+    const pb=l.plat==='FB'?'badge-blue':'badge-amber';
+    return`<div class="iscritto-card">
+      <div class="avatar" style="background:${avBg[i%4]};color:${avTx[i%4]};">${ini(l.nome,l.cognome)}</div>
+      <div style="flex:1;min-width:0;">
+        <div class="iscritto-name">${l.nome} ${l.cognome}</div>
+        <div class="iscritto-meta">${l.email}<br>${l.tel}</div>
+        <div class="iscritto-badges">
+          <span class="badge badge-green">Iscritto</span>
+          <span class="badge badge-blue" style="font-size:10px;" title="${l.camp}">${sc(l.camp)}</span>
+          <span class="badge ${pb}" style="font-size:10px;">${l.plat}</span>
+        </div>
+        <div class="iscritto-footer">
+          <span class="iscritto-date">${l.data}</span>
+          <span class="iscritto-rev">${euro(VALORE)} + IVA</span>
+        </div>
+      </div>
+    </div>`;}).join('') || '<p style="color:var(--text3);font-size:13px;">Nessun iscritto registrato.</p>';
+
+  const tblRows=isc.map(l=>{
+    const pb=l.plat==='FB'?'badge-blue':'badge-amber';
+    return`<tr>
+      <td style="font-weight:500;">${l.nome}</td><td>${l.cognome}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;">${l.tel}</td>
+      <td style="color:var(--blue);font-size:11px;">${l.email}</td>
+      <td><span class="badge badge-blue" style="font-size:10px;" title="${l.camp}">${sc(l.camp)}</span></td>
+      <td><span class="badge ${pb}" style="font-size:10px;">${l.plat}</span></td>
+      <td style="font-size:11px;">${l.data}</td>
+      <td style="font-weight:600;color:var(--purple);font-family:'DM Mono',monospace;">${euro(VALORE)}</td>
+    </tr>`;}).join('');
+
+  document.getElementById('page-iscritti').innerHTML=`
+    <div class="roas-grid">
+      <div class="roas-card">
+        <div class="roas-label">ROAS complessivo</div>
+        <div class="roas-big" style="color:${rc};">${roas.toFixed(2)}x</div>
+        <div class="roas-note">ogni € speso genera <strong style="color:${rc};">€${roas.toFixed(2)}</strong> di fatturato</div>
+      </div>
+      <div class="roas-card">
+        <div class="roas-label">Fatturato generato</div>
+        <div class="roas-big" style="color:var(--purple);font-size:32px;">${euro(fat)}</div>
+        <div class="roas-note">${nIsc} iscritti × €${VALORE.toLocaleString('it-IT')} + IVA</div>
+      </div>
+      <div class="roas-card">
+        <div class="roas-label">Costo per iscritto</div>
+        <div class="roas-big" style="color:var(--amber);font-size:32px;">${nIsc>0?euro(ts/nIsc):'—'}</div>
+        <div class="roas-note">spending totale / iscritti</div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-title">Funnel di conversione</div>${funnelHtml}
+        <div class="funnel-footer">
+          CR lead CRM → iscritto: <strong>${LEADS.length>0?n(nIsc/LEADS.length*100)+'%':'—'}</strong>
+          &nbsp;·&nbsp; CR lead Meta → iscritto: <strong>${tML>0?n(nIsc/tML*100)+'%':'—'}</strong>
+        </div>
+      </div>
+      <div class="card"><div class="card-title">Iscritti per campagna</div>${campChart}</div>
+    </div>
+    <div class="card"><div class="card-title">Schede iscritti</div>
+      <div class="iscritti-grid">${cards}</div>
+    </div>
+    <div class="card"><div class="card-title">Tabella iscritti</div>
+      <div class="tbl-wrap"><table><thead><tr>
+        <th>Nome</th><th>Cognome</th><th>Telefono</th><th>Email</th>
+        <th>Campagna</th><th>Piatt.</th><th>Data</th><th>Fatturato</th>
+      </tr></thead><tbody>${tblRows||'<tr><td colspan="8" style="text-align:center;color:var(--text3);padding:2rem;">Nessun iscritto</td></tr>'}</tbody></table></div>
+    </div>`;
+}
+
+function renderLeads(){
+  const total=LEADS.length;
+  const maxPage=Math.ceil(total/PER_PAGE);
+  if(leadsPage>maxPage)leadsPage=1;
+  const start=(leadsPage-1)*PER_PAGE, end=Math.min(start+PER_PAGE,total);
+
+  const rows=LEADS.slice(start,end).map(l=>{
+    const pb=l.plat==='FB'?'badge-blue':l.plat==='IG'?'badge-amber':'badge-gray';
+    const ib=l.isc?'<span class="badge badge-green">Sì</span>':'<span class="badge badge-gray">No</span>';
+    return`<tr>
+      <td style="font-weight:500;">${l.nome}</td><td>${l.cognome}</td>
+      <td style="font-family:'DM Mono',monospace;font-size:11px;">${l.tel||'—'}</td>
+      <td style="color:var(--blue);font-size:11px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.email||'—'}</td>
+      <td><span class="badge badge-blue" style="font-size:10px;" title="${l.camp}">${sc(l.camp)}</span></td>
+      <td><span class="badge ${pb}" style="font-size:10px;">${l.plat}</span></td>
+      <td>${ib}</td>
+      <td style="font-size:11px;color:var(--text3);">${l.data||'—'}</td>
+    </tr>`;}).join('');
+
+  document.getElementById('page-leads').innerHTML=`
+    <div class="readonly-note">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      ${total} lead totali &middot; visualizzazione sola lettura
+    </div>
+    <div class="tbl-wrap"><table><thead><tr>
+      <th>Nome</th><th>Cognome</th><th>Telefono</th><th>Email</th>
+      <th>Campagna</th><th>Piatt.</th><th>Iscritto</th><th>Data</th>
+    </tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="pager">
+      <button class="btn-page" onclick="prevLP()" ${leadsPage<=1?'disabled':''}>← Prec</button>
+      <span>${start+1}–${end} di ${total}</span>
+      <button class="btn-page" onclick="nextLP()" ${leadsPage>=maxPage?'disabled':''}>Succ →</button>
+    </div>`;
+}
+
+function renderCampagne(){
+  const rows=CAMPAGNE.map(c=>{
+    const s=stats(c);
+    const rc=roasColor(s.roas);
+    const sb=c.stato==='attiva'?'badge-green':c.stato==='pausa'?'badge-amber':'badge-gray';
+    return`<tr>
+      <td style="font-weight:500;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${c.nome}">${c.nome}</td>
+      <td style="font-family:'DM Mono',monospace;">€${n(s.sp,0)}</td>
+      <td style="font-family:'DM Mono',monospace;">${nI(s.imp)}</td>
+      <td style="font-family:'DM Mono',monospace;">${nI(s.ck)}</td>
+      <td style="font-family:'DM Mono',monospace;">${s.mL}</td>
+      <td style="font-family:'DM Mono',monospace;">${n(s.ctr)}%</td>
+      <td style="font-family:'DM Mono',monospace;">${e2(s.cpl)}</td>
+      <td style="font-family:'DM Mono',monospace;">${e2(s.cpc)}</td>
+      <td style="font-family:'DM Mono',monospace;">${n(s.cr)}%</td>
+      <td>${s.isc}</td>
+      <td style="font-weight:600;color:${rc};font-family:'DM Mono',monospace;">${s.roas>0?s.roas.toFixed(2)+'x':'—'}</td>
+      <td><span class="badge ${sb}">${c.stato}</span></td>
+    </tr>`;}).join('');
+
+  document.getElementById('page-campagne').innerHTML=`
+    <div class="tbl-wrap"><table><thead><tr>
+      <th>Campagna</th><th>Spending</th><th>Impression</th><th>Click</th>
+      <th>Lead Meta</th><th>CTR</th><th>CPL</th><th>CPC</th><th>CR</th>
+      <th>Iscritti</th><th>ROAS</th><th>Stato</th>
+    </tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function prevLP(){if(leadsPage>1){leadsPage--;renderLeads();}}
+function nextLP(){if(leadsPage<Math.ceil(LEADS.length/PER_PAGE)){leadsPage++;renderLeads();}}
+
+document.getElementById('inp-pass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+</script>
+</body>
+</html>
